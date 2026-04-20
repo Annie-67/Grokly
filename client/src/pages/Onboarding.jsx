@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import api from '../utils/api'
 import toast from 'react-hot-toast'
 import { Sparkles, ChevronRight, ChevronLeft, BookOpen, Zap, Heart, GraduationCap } from 'lucide-react'
+import { BrandMark } from '../components/BrandMark'
 
 const STEPS = [
   {
@@ -90,14 +91,11 @@ export default function Onboarding() {
   const progress = ((step + 1) / STEPS.length) * 100
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-lg animate-slide-up">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
+      <div className="w-full max-w-lg animate-slide-up relative z-10">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-6">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{background:'linear-gradient(135deg,#7c3aed,#0d9488)'}}>
-              <Sparkles size={18} className="text-white" />
-            </div>
-            <span className="font-display text-xl font-bold text-aurora-text">Grokly</span>
+          <div className="flex justify-center mb-6">
+            <BrandMark size="md" />
           </div>
           <p className="text-aurora-muted text-sm mb-4">Step {step + 1} of {STEPS.length}</p>
           <div className="w-full h-1 bg-aurora-border rounded-full overflow-hidden">
@@ -106,7 +104,7 @@ export default function Onboarding() {
           </div>
         </div>
 
-        <div className="glass-card p-8">
+        <div className="glass-card p-8 sm:p-9">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center text-aurora-purple-light"
               style={{background:'rgba(124,58,237,0.15)'}}>
@@ -116,7 +114,7 @@ export default function Onboarding() {
               <h2 className="font-display text-xl font-bold text-aurora-text">{current.title}</h2>
             </div>
           </div>
-          <p className="text-aurora-muted text-sm mb-6 ml-13">{current.subtitle}</p>
+          <p className="text-aurora-muted text-sm mb-6 pl-14">{current.subtitle}</p>
 
           <div className="space-y-3">
             {current.options.map(opt => (

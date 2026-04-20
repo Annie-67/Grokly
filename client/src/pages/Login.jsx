@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../utils/api'
 import toast from 'react-hot-toast'
-import { Eye, EyeOff, Sparkles } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
+import { BrandMark } from '../components/BrandMark'
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -27,20 +28,22 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md animate-slide-up">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 relative">
+      <div className="absolute top-1/4 left-[8%] w-72 h-72 rounded-full bg-aurora-purple/10 blur-[80px] pointer-events-none animate-pulse-slow hidden md:block" />
+      <div className="absolute bottom-1/4 right-[6%] w-64 h-64 rounded-full bg-aurora-teal/10 blur-[70px] pointer-events-none animate-pulse-slow hidden md:block" style={{ animationDelay: '1s' }} />
+
+      <div className="w-full max-w-md animate-slide-up relative">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{background:'linear-gradient(135deg,#7c3aed,#0d9488)'}}>
-              <Sparkles size={20} className="text-white" />
-            </div>
-            <span className="font-display text-2xl font-bold text-aurora-text">Grokly</span>
+          <div className="flex justify-center mb-5">
+            <BrandMark size="lg" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-aurora-text mb-2">Welcome back</h1>
-          <p className="text-aurora-muted text-sm">Your AI study companion is waiting</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-aurora-purple-light to-aurora-teal-light mb-2">
+            Welcome back
+          </h1>
+          <p className="text-aurora-muted text-sm">Your AI study companion is waiting in the glow.</p>
         </div>
 
-        <div className="glass-card p-8">
+        <div className="glass-card p-8 sm:p-9">
           <form onSubmit={submit} className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-aurora-muted mb-1.5 uppercase tracking-wider">Email</label>

@@ -20,14 +20,23 @@ function Message({ msg }) {
           : <Sparkles size={14} className="text-white" />
         }
       </div>
-      <div className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+      <div className={`max-w-[80%] rounded-2xl px-4 py-3 shadow-lg ${
         isUser
           ? 'text-aurora-text text-sm'
           : 'text-aurora-text'
       }`}
       style={isUser
-        ? {background:'rgba(42,42,90,0.6)', borderTopRightRadius:'4px'}
-        : {background:'rgba(22,22,58,0.8)', border:'1px solid rgba(42,42,90,0.6)', borderTopLeftRadius:'4px'}
+        ? {
+            background: 'linear-gradient(145deg, rgba(42,42,90,0.75), rgba(30,30,70,0.65))',
+            borderTopRightRadius: '4px',
+            border: '1px solid rgba(124, 58, 237, 0.15)',
+          }
+        : {
+            background: 'linear-gradient(145deg, rgba(22,22,58,0.92), rgba(14,14,40,0.88))',
+            border: '1px solid rgba(124, 58, 237, 0.22)',
+            borderTopLeftRadius: '4px',
+            boxShadow: '0 0 24px rgba(124, 58, 237, 0.08)',
+          }
       }>
         {isUser
           ? <p className="text-sm">{msg.content}</p>
@@ -124,16 +133,16 @@ export default function AiExplainer() {
   }
 
   if (fetching) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-aurora-purple border-t-transparent animate-spin" />
+    <div className="min-h-screen flex flex-col items-center justify-center gap-3">
+      <div className="loader-aurora" />
+      <p className="text-aurora-muted text-sm">Opening AI Explainer…</p>
     </div>
   )
 
   return (
     <div className="min-h-screen flex flex-col">
       {/* Nav */}
-      <nav className="border-b border-aurora-border px-6 py-4 flex items-center justify-between flex-shrink-0"
-        style={{background:'rgba(13,13,26,0.8)', backdropFilter:'blur(12px)'}}>
+      <nav className="glass-nav px-6 py-4 flex items-center justify-between flex-shrink-0 sticky top-0 z-20">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate(`/subject/${id}`)} className="text-aurora-muted hover:text-aurora-text transition-colors">
             <ArrowLeft size={20} />
@@ -168,8 +177,7 @@ export default function AiExplainer() {
 
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
-        <aside className="w-64 flex-shrink-0 border-r border-aurora-border p-4 overflow-y-auto scrollbar-thin hidden lg:block"
-          style={{background:'rgba(13,13,26,0.5)'}}>
+        <aside className="w-64 flex-shrink-0 border-r border-aurora-border/80 p-4 overflow-y-auto scrollbar-thin hidden lg:block bg-aurora-bg/40 backdrop-blur-md">
           <p className="text-xs font-medium text-aurora-muted uppercase tracking-wider mb-3">Tag Context</p>
           <p className="text-xs text-aurora-muted mb-4 leading-relaxed">
             Select which units and books Grokly should use to explain
@@ -280,8 +288,7 @@ export default function AiExplainer() {
           </div>
 
           {/* Input */}
-          <div className="flex-shrink-0 p-4 border-t border-aurora-border"
-            style={{background:'rgba(13,13,26,0.8)', backdropFilter:'blur(12px)'}}>
+          <div className="flex-shrink-0 p-4 border-t border-aurora-border/80 glass-nav">
             <form onSubmit={send} className="flex gap-3">
               <input
                 className="input-aurora flex-1"
@@ -302,8 +309,7 @@ export default function AiExplainer() {
 
       {/* Save Note Modal */}
       {showSaveModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-4"
-          style={{background:'rgba(13,13,26,0.85)', backdropFilter:'blur(4px)'}}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 glass-modal-backdrop">
           <div className="glass-card p-7 w-full max-w-md animate-slide-up">
             <h3 className="font-display text-lg font-bold text-aurora-text mb-1">Save as AI Note</h3>
             <p className="text-aurora-muted text-xs mb-5">This will export the conversation as a PDF saved to your subject</p>

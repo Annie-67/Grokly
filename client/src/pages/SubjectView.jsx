@@ -9,8 +9,7 @@ import {
 
 function Modal({ title, onClose, children }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{background:'rgba(13,13,26,0.85)', backdropFilter:'blur(4px)'}}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 glass-modal-backdrop">
       <div className="glass-card p-7 w-full max-w-md animate-slide-up">
         <div className="flex items-center justify-between mb-5">
           <h3 className="font-display text-lg font-bold text-aurora-text">{title}</h3>
@@ -222,8 +221,9 @@ export default function SubjectView() {
   }
 
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-aurora-purple border-t-transparent animate-spin" />
+    <div className="min-h-screen flex flex-col items-center justify-center gap-3">
+      <div className="loader-aurora" />
+      <p className="text-aurora-muted text-sm">Loading subject…</p>
     </div>
   )
 
@@ -231,8 +231,7 @@ export default function SubjectView() {
 
   return (
     <div className="min-h-screen">
-      <nav className="border-b border-aurora-border px-6 py-4 flex items-center justify-between"
-        style={{background:'rgba(13,13,26,0.8)', backdropFilter:'blur(12px)'}}>
+      <nav className="glass-nav px-6 py-4 flex items-center justify-between sticky top-0 z-20">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate('/dashboard')} className="text-aurora-muted hover:text-aurora-text transition-colors">
             <ArrowLeft size={20} />

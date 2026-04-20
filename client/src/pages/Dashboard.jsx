@@ -3,13 +3,14 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../utils/api'
 import toast from 'react-hot-toast'
-import { Plus, BookOpen, Sparkles, LogOut, ChevronRight, Trash2, X } from 'lucide-react'
+import { Plus, BookOpen, LogOut, ChevronRight, Trash2, X } from 'lucide-react'
+import { BrandMark } from '../components/BrandMark'
 
 function SubjectCard({ subject, onDelete, onClick }) {
   return (
     <div onClick={onClick}
-      className="glass-card p-6 cursor-pointer group hover:border-aurora-purple transition-all duration-200 relative"
-      style={{borderColor:'rgba(42,42,90,0.8)'}}>
+      className="glass-card subject-card-hover p-6 cursor-pointer group relative"
+      style={{ borderColor: 'rgba(42,42,90,0.8)' }}>
       <button onClick={e => { e.stopPropagation(); onDelete(subject.id) }}
         className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 text-aurora-muted hover:text-red-400 transition-all">
         <Trash2 size={15} />
@@ -57,8 +58,7 @@ function CreateModal({ onClose, onCreate }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{background:'rgba(13,13,26,0.85)', backdropFilter:'blur(4px)'}}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 glass-modal-backdrop">
       <div className="glass-card p-8 w-full max-w-md animate-slide-up">
         <div className="flex items-center justify-between mb-6">
           <h2 className="font-display text-xl font-bold text-aurora-text">New Subject</h2>
@@ -112,14 +112,9 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen">
-      <nav className="border-b border-aurora-border px-6 py-4 flex items-center justify-between"
-        style={{background:'rgba(13,13,26,0.8)', backdropFilter:'blur(12px)'}}>
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-            style={{background:'linear-gradient(135deg,#7c3aed,#0d9488)'}}>
-            <Sparkles size={16} className="text-white" />
-          </div>
-          <span className="font-display text-lg font-bold text-aurora-text">Grokly</span>
+      <nav className="glass-nav px-6 py-4 flex items-center justify-between sticky top-0 z-20">
+        <div className="select-none">
+          <BrandMark size="sm" />
         </div>
         <div className="flex items-center gap-4">
           <span className="text-aurora-muted text-sm hidden sm:block">Hey, {user?.name?.split(' ')[0]} 👋</span>
@@ -130,10 +125,12 @@ export default function Dashboard() {
       </nav>
 
       <main className="max-w-5xl mx-auto px-6 py-10">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
-            <h1 className="font-display text-3xl font-bold text-aurora-text">My Subjects</h1>
-            <p className="text-aurora-muted text-sm mt-1">Select a subject to study or add a new one</p>
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white via-aurora-purple-light to-aurora-teal-light">
+              My Subjects
+            </h1>
+            <p className="text-aurora-muted text-sm mt-2 max-w-md">Select a subject to study or add a new one — your aurora workspace.</p>
           </div>
           <button onClick={() => setShowCreate(true)} className="btn-primary flex items-center gap-2">
             <Plus size={16} /> New Subject

@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { AuroraBackground } from './components/aurora/AuroraBackground'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Onboarding from './pages/Onboarding'
@@ -10,8 +11,9 @@ import AiExplainer from './pages/AiExplainer'
 function PrivateRoute({ children }) {
   const { user, loading } = useAuth()
   if (loading) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-8 h-8 rounded-full border-2 border-aurora-purple border-t-transparent animate-spin" />
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 relative z-10">
+      <div className="loader-aurora" />
+      <p className="text-aurora-muted text-sm tracking-wide">Loading your space…</p>
     </div>
   )
   if (!user) return <Navigate to="/login" replace />
@@ -37,8 +39,8 @@ function GuestRoute({ children }) {
 export default function App() {
   return (
     <AuthProvider>
-      <div className="aurora-bg-mesh" />
-      <div className="relative z-10">
+      <AuroraBackground />
+      <div className="relative z-10 min-h-screen">
         <Routes>
           <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
           <Route path="/signup" element={<GuestRoute><Signup /></GuestRoute>} />
